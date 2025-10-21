@@ -1,0 +1,269 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Playfair+Display:wght@700&display=swap');
+
+/* ===== General Page Setup ===== */
+body {
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  background: linear-gradient(135deg, #0a0a23, #004d00);
+  color: white;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+/* ===== Header (Glowing + Animated) ===== */
+/* ===== Header (Modern Professional Look) ===== */
+header {
+  background: linear-gradient(90deg, #001f3f, #003366, #004080); /* Deep blue gradient */
+  padding: 25px 0;
+  box-shadow: 0 5px 20px rgba(0, 100, 255, 0.3);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  animation: slideDown 1s ease-out;
+  text-align: center;
+}
+
+/* Football Club title */
+.site-title {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 4em;
+  color: #ffffff;
+  letter-spacing: 3px;
+  text-shadow: 0 0 25px rgba(255, 255, 255, 0.7);
+  margin: 0;
+  animation: fadeInTitle 1.5s ease-out;
+}
+
+/* ===== Navigation Bar ===== */
+nav {
+  margin-top: 15px;
+  background: rgba(0, 0, 0, 0.2);
+  padding: 15px 0;
+  border-radius: 8px;
+  display: inline-block;
+}
+
+nav a {
+  color: #66ccff; /* Light sky blue */
+  margin: 0 25px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1.3em;
+  font-family: 'Playfair Display', serif; /* Elegant serif font */
+  position: relative;
+  transition: 0.3s ease;
+}
+
+/* Underline animation on hover */
+nav a::after {
+  content: "";
+  position: absolute;
+  width: 0%;
+  height: 2px;
+  bottom: -6px;
+  left: 0;
+  background-color: #00bfff;
+  transition: width 0.3s ease;
+}
+
+nav a:hover::after {
+  width: 100%;
+}
+
+/* Glow and size change on hover */
+nav a:hover {
+  color: #00ffff;
+  text-shadow: 0 0 15px #00ffff;
+  transform: scale(1.1);
+}
+
+@keyframes slideDown {
+  from { transform: translateY(-100%); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* ===== Hero Section ===== */
+.hero {
+  text-align: center;
+  padding: 150px 20px;
+  min-height: 90vh;
+  color: white;
+  background-image: url('images/stadium.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  position: relative;
+  overflow: hidden;
+  animation: fadeInBg 2s ease-in-out;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 700px;
+  margin: 0 auto;
+  background: rgba(0, 0, 0, 0.5);
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 0 25px rgba(0, 255, 150, 0.3);
+  animation: slideUp 1.5s ease-out;
+}
+
+.hero-content h2 {
+  font-size: 2.5em;
+  color: #ffffff;
+  margin-bottom: 15px;
+  text-shadow: 0 0 10px #00ff99;
+}
+
+.hero-content p {
+  font-size: 1.1em;
+  color: #e0e0e0;
+  margin-bottom: 25px;
+}
+
+/* Slide-up entrance animation */
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(50px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== Buttons ===== */
+button {
+  padding: 12px 28px;
+  font-size: 1em;
+  color: white;
+  background-color: #00cc66;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+button:hover {
+  background-color: #00ff99;
+  transform: scale(1.1);
+  box-shadow: 0 0 15px #00ffcc;
+}
+
+/* ===== Footer ===== */
+footer {
+  background: #000;
+  padding: 20px;
+  font-size: 0.9em;
+  color: #aaa;
+  letter-spacing: 1px;
+  box-shadow: 0 -2px 15px rgba(0, 255, 255, 0.1);
+  margin-top: 60px;
+}
+
+/* ===== Animations ===== */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInBg {
+  from { opacity: 0; transform: scale(1.05); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* ===== Visibility Animation Helper ===== */
+.visible {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+}
+
+/* ===== Players Page Grid Layout ===== */
+.players {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 30px;
+  padding: 40px;
+  justify-items: center;
+  animation: fadeIn 1.5s ease;
+}
+
+.player {
+  text-align: center;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 20px;
+  border-radius: 15px;
+  transition: 0.3s;
+}
+
+.player:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
+}
+
+.player img {
+  width: 200px;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 20px;
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+  margin-bottom: 10px;
+}
+
+
+.player h3 {
+  margin-top: 10px;
+  font-size: 1.3em;
+  color: #00ffcc;
+}
+
+.player p {
+  color: #cccccc;
+  font-size: 1em;
+}
+
+/* ===== Watch Live Page ===== */
+.watch-live {
+  padding: 100px 20px;
+  text-align: center;
+  color: white;
+  background: linear-gradient(135deg, #000428, #004e92);
+  min-height: 90vh;
+}
+
+.live-title {
+  font-size: 2.5em;
+  color: #00e0ff;
+  text-shadow: 0 0 20px #00ffff;
+  animation: pulse 2s infinite alternate;
+}
+
+@keyframes pulse {
+  from { text-shadow: 0 0 10px #00ffff; }
+  to { text-shadow: 0 0 30px #00e0ff; }
+}
+
+.live-frame {
+  margin-top: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.live-frame iframe {
+  width: 80%;
+  max-width: 900px;
+  height: 500px;
+  border-radius: 20px;
+  box-shadow: 0 0 30px rgba(0, 255, 255, 0.4);
+  border: 3px solid #00ffff;
+  transition: transform 0.3s ease;
+}
+
+.live-frame iframe:hover {
+  transform: scale(1.02);
+}

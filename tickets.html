@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book Tickets | Football Club</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1 class="site-title">Football Club</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="players.html">Players</a>
+      <a href="watch_live.html">Watch Live</a>
+      <a href="tickets.html" class="active">Tickets</a>
+    </nav>
+  </header>
+
+  <section class="ticket-form">
+    <h2>🎟 Book Your Match Tickets</h2>
+    <p>Fill in the details below to reserve your seat for the next big match!</p>
+
+    <form onsubmit="return bookTickets(event)">
+      <input type="text" id="name" placeholder="Your Name" required /><br>
+      <input type="email" id="email" placeholder="Your Email" required /><br>
+      <select id="match" required>
+        <option value="">Select a Match</option>
+        <option>Football Club vs United FC</option>
+        <option>Football Club vs City FC</option>
+        <option>Football Club vs Legends XI</option>
+      </select><br>
+      <input type="number" id="tickets" placeholder="Number of Tickets" min="1" max="10" required /><br>
+      <button type="submit">Book Now</button>
+    </form>
+
+    <p id="confirmation" style="margin-top:20px; color:#00ffcc; font-weight:bold;"></p>
+  </section>
+
+  <footer>
+    <p>© 2025 Football Club | All Rights Reserved</p>
+  </footer>
+
+  <script>
+    function bookTickets(e) {
+      e.preventDefault();
+      const name = document.getElementById("name").value;
+      const match = document.getElementById("match").value;
+      const tickets = document.getElementById("tickets").value;
+
+      document.getElementById("confirmation").textContent =
+        `✅ Thank you, ${name}! You have successfully booked ${tickets} ticket(s) for ${match}.`;
+      e.target.reset();
+    }
+  </script>
+</body>
+</html>
